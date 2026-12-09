@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-currency="AUD">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>VIEWFOOD — Coastal Seafood &amp; Raw Bar, Fremantle Harbour</title>
+<meta name="description" content="VIEWFOOD — a coastal seafood and raw bar on Marine Terrace, Fremantle Harbour, Western Australia. Sixteen plates from WA water, cooked over jarrah or served on ice." />
+<meta name="theme-color" content="#F5F4EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./css/tokens.css" />
+<link rel="stylesheet" href="./css/layout.css" />
+<link rel="stylesheet" href="./css/components.css" />
+<link rel="stylesheet" href="./css/print.css" />
+</head>
+<body>
+
+<div class="progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+
+<!-- ═════════════════════════ HEADER ═════════════════════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="site-header__inner">
+    <a class="brand" href="#top" aria-label="VIEWFOOD — back to top">
+      <span class="brand__mark">VIEWFOOD</span>
+      <span class="brand__sub">PROTOTYPE</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Sections">
+      <a href="#menu" data-nav="menu"><span class="primary-nav__num">02</span><span data-i18n="nav.menu">MENU</span></a>
+      <a href="#craft" data-nav="craft"><span class="primary-nav__num">03</span><span data-i18n="nav.craft">CRAFT</span></a>
+      <a href="#spaces" data-nav="spaces"><span class="primary-nav__num">04</span><span data-i18n="nav.spaces">SPACES</span></a>
+      <a href="#reviews" data-nav="reviews"><span class="primary-nav__num">06</span><span data-i18n="nav.reviews">REVIEWS</span></a>
+      <a href="#provenance" data-nav="provenance"><span class="primary-nav__num">07</span><span data-i18n="nav.provenance">PROVENANCE</span></a>
+    </nav>
+
+    <div class="header-tools">
+      <p class="kitchen-status" id="kitchenStatus" data-state="open">
+        <span class="kitchen-status__dot" aria-hidden="true"></span>
+        <span class="kitchen-status__text" id="statusText">OPEN NOW</span>
+      </p>
+
+      <div class="seg seg--lang" role="group" aria-label="Language">
+        <button type="button" class="seg__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="seg__btn" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+
+      <div class="seg seg--currency" role="group" aria-label="Currency" id="currencySeg">
+        <button type="button" class="seg__btn is-active" data-currency="AUD" aria-pressed="true">AUD</button>
+        <button type="button" class="seg__btn" data-currency="IDR" aria-pressed="false">IDR</button>
+        <button type="button" class="seg__btn" data-currency="USD" aria-pressed="false">USD</button>
+      </div>
+
+      <button type="button" class="audio-toggle" id="audioToggle" aria-pressed="false" data-i18n-aria="header.audioStart" aria-label="Play ambient ocean sound">
+        <span class="audio-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="audio-toggle__label">SOUND</span>
+      </button>
+
+      <a href="#book" class="btn btn--solid btn--xs header-cta"><span data-i18n="header.reserve">RESERVE</span><span aria-hidden="true">↗</span></a>
+
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mobileDrawer" data-i18n-aria="header.menuOpen" aria-label="Open menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ═════════════════════════ MOBILE DRAWER ═════════════════════════ -->
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="mobile-drawer__inner">
+    <nav class="mobile-nav" aria-label="Sections, mobile">
+      <a href="#menu" data-drawer-link><span class="mono">002</span><span data-i18n="nav.menu">MENU</span></a>
+      <a href="#craft" data-drawer-link><span class="mono">003</span><span data-i18n="nav.craft">CRAFT</span></a>
+      <a href="#spaces" data-drawer-link><span class="mono">004</span><span data-i18n="nav.spaces">SPACES</span></a>
+      <a href="#book" data-drawer-link><span class="mono">005</span><span data-i18n="nav.book">BOOK</span></a>
+      <a href="#reviews" data-drawer-link><span class="mono">006</span><span data-i18n="nav.reviews">REVIEWS</span></a>
+      <a href="#provenance" data-drawer-link><span class="mono">007</span><span data-i18n="nav.provenance">PROVENANCE</span></a>
+    </nav>
+    <div class="mobile-drawer__tools">
+      <div class="seg seg--lang seg--wide" role="group" aria-label="Language">
+        <button type="button" class="seg__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="seg__btn" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <div class="seg seg--currency seg--wide" role="group" aria-label="Currency">
+        <button type="button" class="seg__btn is-active" data-currency="AUD" aria-pressed="true">AUD</button>
+        <button type="button" class="seg__btn" data-currency="IDR" aria-pressed="false">IDR</button>
+        <button type="button" class="seg__btn" data-currency="USD" aria-pressed="false">USD</button>
+      </div>
+      <button type="button" class="audio-toggle audio-toggle--wide" id="audioToggleMobile" aria-pressed="false" data-i18n-aria="header.audioStart" aria-label="Play ambient ocean sound">
+        <span class="audio-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="audio-toggle__label">SOUND</span>
+      </button>
+      <a href="#book" class="btn btn--solid btn--full" data-drawer-link><span data-i18n="header.reserve">RESERVE</span><span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="mobile-drawer__foot mono">14 MARINE TERRACE · FREMANTLE · WA 6160</p>
+  </div>
+</div>
+
+<!-- ═════════════════════════ SECTION RAIL ═════════════════════════ -->
+<aside class="section-rail" id="sectionRail" data-tone="light" aria-hidden="true">
+  <p class="section-rail__readout mono"><span id="railCurrent">001</span> / 007</p>
+  <ol class="section-rail__list" id="railList">
+    <li><a href="#hero" data-rail="hero"><span class="section-rail__tick"></span><span class="section-rail__num">001</span></a></li>
+    <li><a href="#menu" data-rail="menu"><span class="section-rail__tick"></span><span class="section-rail__num">002</span></a></li>
+    <li><a href="#craft" data-rail="craft"><span class="section-rail__tick"></span><span class="section-rail__num">003</span></a></li>
+    <li><a href="#spaces" data-rail="spaces"><span class="section-rail__tick"></span><span class="section-rail__num">004</span></a></li>
+    <li><a href="#book" data-rail="book"><span class="section-rail__tick"></span><span class="section-rail__num">005</span></a></li>
+    <li><a href="#reviews" data-rail="reviews"><span class="section-rail__tick"></span><span class="section-rail__num">006</span></a></li>
+    <li><a href="#provenance" data-rail="provenance"><span class="section-rail__tick"></span><span class="section-rail__num">007</span></a></li>
+  </ol>
+</aside>
+
+<main id="top">
+
+  <!-- ═════════════════════════ 001 · HERO ═════════════════════════ -->
+  <section class="section hero" id="hero" data-section="hero" data-index="001" data-tone="light">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__coords mono" data-i18n="hero.coords">FREMANTLE HARBOUR · 32.0569° S / 115.7439° E</p>
+
+        <h1 class="hero__title">
+          <span class="line"><span class="line__inner" data-i18n="hero.line1">We cook what</span></span>
+          <span class="line"><span class="line__inner" data-i18n="hero.line2">the harbour</span></span>
+          <span class="line"><span class="line__inner" data-i18n="hero.line3">hands over.</span></span>
+        </h1>
+
+        <p class="hero__lede" data-i18n="hero.lede">Sixteen plates, all Western Australian water. A raw bar on Marine Terrace where the room stays quiet, the ice stays cold, and the fishing day writes the menu.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#menu"><span data-i18n="hero.ctaMenu">EXPLORE MENU</span></a>
+          <a class="btn btn--ghost" href="#book"><span data-i18n="hero.ctaBook">BOOK A TABLE</span></a>
+        </div>
+
+        <dl class="hero__facts" data-reveal>
+          <div>
+            <dt class="mono" data-i18n="hero.fact1Label">SERVICE</dt>
+            <dd data-i18n="hero.fact1Value">TUE–SUN · LUNCH &amp; DINNER</dd>
+          </div>
+          <div>
+            <dt class="mono" data-i18n="hero.fact2Label">ROOM</dt>
+            <dd data-i18n="hero.fact2Value">THREE SEATING ZONES</dd>
+          </div>
+          <div>
+            <dt class="mono" data-i18n="hero.fact3Label">CATCH</dt>
+            <dd data-i18n="hero.fact3Value">LINE-CAUGHT, DAY-BOAT</dd>
+          </div>
+          <div>
+            <dt class="mono" data-i18n="hero.fact4Label">FIRE</dt>
+            <dd data-i18n="hero.fact4Value">JARRAH HEARTH ONLY</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="hero__figure">
+        <div class="hero__frame" data-parallax="0.10">
+          <img src="./assets/hero/hero-dining-coast.jpg" alt="The VIEWFOOD dining room at first light, limestone walls and western glass facing the Indian Ocean." width="2752" height="1536" fetchpriority="high" decoding="async" />
+        </div>
+        <figcaption class="hero__caption">
+          <span class="mono hero__caption-tag">PLATE 01 — THE ROOM</span>
+          <span class="hero__caption-text" data-i18n="hero.caption">Western glass at first light. Beyond it, the harbour mouth and a long swell from the Indian Ocean.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="hero__foot">
+      <a class="hero__scroll mono" href="#menu">
+        <span data-i18n="hero.scroll">SCROLL FOR THE MENU</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+      <p class="hero__coords-foot mono">32.0569° S<br />115.7439° E</p>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ 002 · MENU ═════════════════════════ -->
+  <section class="section menu" id="menu" data-section="menu" data-index="002" data-tone="light">
+    <header class="sec-head">
+      <p class="sec-head__index mono"><span>002</span><span class="sec-head__slash">/</span><span>007</span></p>
+      <div class="sec-head__main">
+        <h2 class="sec-head__title" data-i18n="menu.title">The sixteen plates.</h2>
+        <p class="sec-head__lede" data-i18n="menu.lede">Every dish is landed in Western Australia and priced per plate in Australian dollars, before 10% GST. Tap a line for the full record — allergen matrix, landing port, and what we pour beside it.</p>
+      </div>
+      <p class="sec-head__meta mono" data-i18n="menu.meta">SIXTEEN PLATES · FOUR SECTIONS</p>
+    </header>
+
+    <div class="menu__toolbar">
+      <div class="tabs" id="menuTabs" role="tablist" aria-label="Menu categories"></div>
+
+      <div class="filter-row">
+        <div class="pills" id="dietPills" role="group" aria-label="Dietary filters"></div>
+        <p class="menu__count mono" id="menuDishCount" aria-live="polite">SHOWING 16 OF 16</p>
+
+        <div class="search">
+          <label class="sr-only" for="menuSearch" data-i18n="menu.searchLabel">Search the menu</label>
+          <input type="search" id="menuSearch" class="search__input" autocomplete="off" spellcheck="false" placeholder="Search — oyster, kelp, dhufish" data-i18n-placeholder="menu.searchPlaceholder" />
+          <button type="button" class="search__clear" id="searchClear" aria-label="Clear search" data-i18n-aria="menu.searchClear">CLEAR</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu__body">
+      <aside class="menu__aside">
+        <figure class="plate" id="plateStudy" data-reveal="fade">
+          <div class="plate__frame">
+            <div class="plate__stack" id="plateStack">
+              <img class="plate__img is-active" data-plate="raw" src="./assets/menu/plate-study-raw.jpg" alt="Scallop crudo on a hand-built stoneware plate." loading="lazy" decoding="async" />
+              <img class="plate__img" data-plate="chilled" src="./assets/menu/plate-study-chilled.jpg" alt="Chilled and cured plates on stoneware." loading="lazy" decoding="async" />
+              <img class="plate__img" data-plate="hearth" src="./assets/menu/plate-study-hearth.jpg" alt="A wood-fired plate from the jarrah hearth." loading="lazy" decoding="async" />
+              <img class="plate__img" data-plate="shellfish" src="./assets/menu/plate-study-shellfish.jpg" alt="Coastal shellfish served on a raw stoneware plate." loading="lazy" decoding="async" />
+            </div>
+            <span class="plate__corner mono" aria-hidden="true">FIELD STUDY</span>
+          </div>
+          <figcaption class="plate__cap">
+            <span class="plate__cap-cat mono" id="plateCat">RAW BAR</span>
+            <span class="plate__cap-text" id="plateCaption">Hand-dived Abrolhos scallop, finger lime, macadamia oil.</span>
+          </figcaption>
+        </figure>
+
+        <div class="ledger-card" data-reveal="fade">
+          <div class="ledger-card__media">
+            <img class="ledger-card__open" src="./assets/menu/menu-book-open.jpg" alt="The VIEWFOOD tasting ledger open on a limestone table." loading="lazy" decoding="async" />
+            <img class="ledger-card__thumb" src="./assets/menu/menu-book-closeup.jpg" alt="Close detail of the printed tasting ledger." loading="lazy" decoding="async" />
+          </div>
+          <div class="ledger-card__body">
+            <p class="ledger-card__kicker mono" data-i18n="menu.ledgerKicker">THE DIGITAL TASTING LEDGER</p>
+            <h3 class="ledger-card__title" data-i18n="menu.ledgerTitle">Sixteen plates, printed.</h3>
+            <p class="ledger-card__text" data-i18n="menu.ledgerText">The full seated ledger — four sections, cellar note, allergen key. Print it for the table or save it as a PDF.</p>
+            <button type="button" class="btn btn--outline btn--full" id="printMenuBtn" data-i18n="menu.ledgerBtn">PRINT / SAVE MENU PDF</button>
+            <p class="ledger-card__note mono" data-i18n="menu.ledgerNote">PDF via your browser's print dialog.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="menu__list">
+        <div class="menu__colhead mono" aria-hidden="true">
+          <span data-i18n="menu.colCode">CODE</span>
+          <span data-i18n="menu.colPlate">PLATE</span>
+          <span data-i18n="menu.colPrice">PRICE</span>
+        </div>
+
+        <div class="menu__rows" id="menuList"></div>
+
+        <div class="menu__empty" id="menuEmpty" hidden>
+          <p class="menu__empty-title" data-i18n="menu.emptyTitle">Nothing in the ledger matches that.</p>
+          <p class="menu__empty-text" data-i18n="menu.emptyText">Try a shorter word, or clear the filters to see all sixteen plates.</p>
+          <button type="button" class="btn btn--ghost btn--sm" id="resetFilters" data-i18n="menu.emptyReset">RESET FILTERS</button>
+        </div>
+
+        <p class="menu__foot mono" data-i18n="menu.note">All prices in AUD, exclusive of 10% GST. Catch and availability change with the boats.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ 003 · CRAFT (DARK) ═════════════════════════ -->
+  <section class="section section--dark craft" id="craft" data-section="craft" data-index="003" data-tone="dark">
+    <header class="sec-head sec-head--dark">
+      <p class="sec-head__index mono"><span>003</span><span class="sec-head__slash">/</span><span>007</span></p>
+      <div class="sec-head__main">
+        <h2 class="sec-head__title" data-reveal="up" data-i18n="craft.title">Fire, ice, and whoever pulled the line.</h2>
+        <p class="sec-head__lede" data-reveal="up" data-i18n="craft.lede">Three things decide every plate here: how the wood burns, how cold the ice stays, and which boat the fish came off. Nothing else gets a vote.</p>
+      </div>
+      <p class="sec-head__meta mono" data-i18n="craft.meta">KITCHEN NOTES · 2026</p>
+    </header>
+
+    <div class="craft__grid">
+      <div class="craft__media">
+        <figure class="frame frame--tall" data-reveal="fade">
+          <div class="frame__img" data-parallax="0.06">
+            <img src="./assets/kitchen/kitchen-hearth-fire.jpg" alt="The jarrah hearth burning inside the open stone fireplace of the kitchen." loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="frame__cap mono"><span>FIG. 03.1</span><span data-i18n="craft.cap1">JARRAH HEARTH · 09:00 LIGHT</span></figcaption>
+        </figure>
+        <figure class="frame frame--small" data-reveal="fade">
+          <div class="frame__img" data-parallax="0.04">
+            <img src="./assets/kitchen/kitchen-raw-prep.jpg" alt="The raw bar counter, limestone and stoneware prepared for service." loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="frame__cap mono"><span>FIG. 03.2</span><span data-i18n="craft.cap2">RAW COUNTER · PRE-SERVICE</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="craft__content">
+        <div class="accordion" id="craftAccordion"></div>
+
+        <dl class="craft__stats" data-reveal="up">
+          <div>
+            <dt class="mono" data-i18n="craft.stat1Label">HEARTH EMBER BED</dt>
+            <dd class="craft__stat-value">320°C</dd>
+          </div>
+          <div>
+            <dt class="mono" data-i18n="craft.stat2Label">RAW BAR COUNTER</dt>
+            <dd class="craft__stat-value">2°C</dd>
+          </div>
+          <div>
+            <dt class="mono" data-i18n="craft.stat3Label">LANDING TO ICE</dt>
+            <dd class="craft__stat-value">90<span class="craft__stat-unit" data-i18n="craft.stat3Unit">MIN</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ 004 · SPACES ═════════════════════════ -->
+  <section class="section spaces" id="spaces" data-section="spaces" data-index="004" data-tone="light">
+    <header class="sec-head">
+      <p class="sec-head__index mono"><span>004</span><span class="sec-head__slash">/</span><span>007</span></p>
+      <div class="sec-head__main">
+        <h2 class="sec-head__title" data-reveal="up" data-i18n="spaces.title">Three rooms inside the room.</h2>
+        <p class="sec-head__lede" data-reveal="up" data-i18n="spaces.lede">Choose where the evening sits — against the horizon glass, along the raw counter, or around one long jarrah table. Selecting a zone carries straight down into the reservation card.</p>
+      </div>
+      <p class="sec-head__meta mono" data-i18n="spaces.meta">SEATING ZONES · PRIVATE GATHERINGS</p>
+    </header>
+
+    <div class="zones" id="zoneGrid"></div>
+  </section>
+
+  <!-- ═════════════════════════ 005 · BOOKING (DARK) ═════════════════════════ -->
+  <section class="section section--dark booking" id="book" data-section="book" data-index="005" data-tone="dark">
+    <header class="sec-head sec-head--dark">
+      <p class="sec-head__index mono"><span>005</span><span class="sec-head__slash">/</span><span>007</span></p>
+      <div class="sec-head__main">
+        <h2 class="sec-head__title" data-reveal="up" data-i18n="book.title">Hold a table, order ahead.</h2>
+        <p class="sec-head__lede" data-reveal="up" data-i18n="book.lede">The calendar runs sixty days ahead; Mondays the kitchen is dark. Choose a date, a service and a zone, add anything you already know you want, then send it through WhatsApp or issue the pass here.</p>
+      </div>
+      <p class="sec-head__meta mono" data-i18n="book.meta">RESERVATIONS · AWST (UTC+8)</p>
+    </header>
+
+    <div class="booking__grid">
+      <div class="booking__left">
+        <div class="cal" data-reveal="up">
+          <div class="cal__bar">
+            <button type="button" class="cal__nav" id="calPrev" aria-label="Previous month"><span aria-hidden="true">←</span></button>
+            <p class="cal__title" id="calTitle">JANUARY 2027</p>
+            <button type="button" class="cal__nav" id="calNext" aria-label="Next month"><span aria-hidden="true">→</span></button>
+          </div>
+          <div class="cal__week" id="calWeek"></div>
+          <div class="cal__grid" id="calGrid"></div>
+          <p class="cal__legend mono">
+            <span class="cal__legend-item"><i class="cal__swatch cal__swatch--open"></i><span data-i18n="book.legendOpen">AVAILABLE</span></span>
+            <span class="cal__legend-item"><i class="cal__swatch cal__swatch--sel"></i><span data-i18n="book.legendSelected">SELECTED</span></span>
+            <span class="cal__legend-item"><i class="cal__swatch cal__swatch--out"></i><span data-i18n="book.legendSold">SOLD OUT</span></span>
+            <span class="cal__legend-item"><i class="cal__swatch cal__swatch--closed"></i><span data-i18n="book.legendClosed">CLOSED</span></span>
+          </p>
+        </div>
+
+        <div class="slots-block" data-reveal="up">
+          <p class="field__label mono" data-i18n="book.slotsLabel">SERVICE TIME</p>
+          <div class="slots" id="slotGrid"></div>
+          <p class="slots__note mono" id="slotNote"></p>
+        </div>
+
+        <div class="booking__fields" data-reveal="up">
+          <div class="field">
+            <p class="field__label mono" data-i18n="book.guestsLabel">GUESTS</p>
+            <div class="stepper" id="guestStepper">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer guests"><span aria-hidden="true">−</span></button>
+              <output class="stepper__value mono" id="guestValue">2</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More guests"><span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <p class="field__label mono" data-i18n="book.zoneLabel">SEATING ZONE</p>
+            <div class="seg seg--zones" id="zoneSeg" role="group" aria-label="Seating zone"></div>
+          </div>
+
+          <div class="field field--wide">
+            <label class="field__label mono" for="guestName" data-i18n="book.nameLabel">NAME ON THE PASS</label>
+            <input type="text" id="guestName" class="field__input" autocomplete="name" placeholder="Full name" data-i18n-placeholder="book.namePlaceholder" maxlength="64" />
+          </div>
+
+          <div class="field field--wide">
+            <label class="field__label mono" for="guestNotes" data-i18n="book.notesLabel">NOTES FOR THE KITCHEN</label>
+            <textarea id="guestNotes" class="field__input field__input--area" rows="2" placeholder="Allergies, occasion, arrival time" data-i18n-placeholder="book.notesPlaceholder" maxlength="280"></textarea>
+          </div>
+        </div>
+        <p class="booking__notice mono" id="bookingNotice" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="booking__right">
+        <div class="order" id="orderCard" data-reveal="up">
+          <header class="order__head">
+            <div>
+              <p class="order__kicker mono" data-i18n="order.title">PRE-ORDER LEDGER</p>
+              <h3 class="order__title" id="orderHeadline" data-i18n="order.subtitle">Nothing ordered yet.</h3>
+            </div>
+            <p class="order__count mono" id="orderCount">0 ITEMS</p>
+          </header>
+
+          <div class="order__lines" id="orderLines"></div>
+          <p class="order__empty" id="orderEmpty" data-i18n="order.empty">Add plates from the menu above and they will appear here, priced live in your selected currency.</p>
+
+          <dl class="order__math">
+            <div><dt class="mono" data-i18n="order.subtotal">SUBTOTAL</dt><dd class="mono" id="sumSubtotal">A$0.00</dd></div>
+            <div><dt class="mono" data-i18n="order.gst">GST (10%)</dt><dd class="mono" id="sumGst">A$0.00</dd></div>
+            <div class="order__math-total"><dt class="mono" data-i18n="order.total">ESTIMATED TOTAL</dt><dd class="mono" id="sumTotal">A$0.00</dd></div>
+          </dl>
+
+          <div class="order__actions">
+            <button type="button" class="btn btn--cream btn--full" id="whatsappBtn">
+              <span data-i18n="order.whatsapp">CONFIRM VIA WHATSAPP</span><span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="btn btn--outline-dark btn--full" id="passBtn" data-i18n="order.pass">ISSUE INSTANT RESERVATION PASS</button>
+          </div>
+
+          <p class="order__fine mono" data-i18n="order.fine">No payment is taken on this page. The kitchen confirms every booking by phone or WhatsApp.</p>
+        </div>
+
+        <div class="pass" id="passCard" hidden aria-live="polite">
+          <div class="pass__inner">
+            <header class="pass__head">
+              <span class="pass__label mono" data-i18n="pass.label">RESERVATION PASS</span>
+              <span class="pass__code mono" id="passCode">VF-FRE-0000</span>
+            </header>
+
+            <div class="pass__body">
+              <p class="pass__eyebrow mono" data-i18n="pass.guest">GUEST</p>
+              <p class="pass__name" id="passName">—</p>
+
+              <div class="pass__cols">
+                <div><p class="pass__eyebrow mono" data-i18n="pass.date">DATE</p><p class="pass__value" id="passDate">—</p></div>
+                <div><p class="pass__eyebrow mono" data-i18n="pass.time">TIME</p><p class="pass__value mono" id="passTime">—</p></div>
+                <div><p class="pass__eyebrow mono" data-i18n="pass.guests">GUESTS</p><p class="pass__value mono" id="passGuests">—</p></div>
+              </div>
+
+              <div class="pass__zone">
+                <p class="pass__eyebrow mono" data-i18n="pass.zone">SEATING ZONE</p>
+                <p class="pass__value" id="passZone">—</p>
+              </div>
+
+              <div class="pass__preorder">
+                <p class="pass__eyebrow mono" data-i18n="pass.preorder">PRE-ORDER</p>
+                <ul class="pass__items" id="passItems"></ul>
+              </div>
+
+              <div class="pass__total">
+                <span class="mono" data-i18n="pass.total">ESTIMATED TOTAL</span>
+                <span class="mono" id="passTotal">A$0.00</span>
+              </div>
+            </div>
+
+            <footer class="pass__foot">
+              <p class="pass__fine mono" data-i18n="pass.fine">Present this pass on arrival. Valid for the date and service above only.</p>
+              <div class="pass__actions">
+                <button type="button" class="btn btn--solid btn--sm" id="printPassBtn" data-i18n="pass.print">PRINT / DOWNLOAD PASS PDF</button>
+                <button type="button" class="link-btn" id="editPassBtn" data-i18n="pass.edit">EDIT RESERVATION</button>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ 006 · REVIEWS ═════════════════════════ -->
+  <section class="section reviews" id="reviews" data-section="reviews" data-index="006" data-tone="light">
+    <header class="sec-head sec-head--tight">
+      <p class="sec-head__index mono"><span>006</span><span class="sec-head__slash">/</span><span>007</span></p>
+      <div class="sec-head__main">
+        <h2 class="sec-head__title" data-reveal="up" data-i18n="reviews.title">Twenty logs from the guest ledger.</h2>
+        <p class="sec-head__lede" data-reveal="up" data-i18n="reviews.lede">Kept exactly as written, by people who booked, ate, and signed the book on the way out.</p>
+      </div>
+      <div class="rating" data-reveal="up">
+        <p class="rating__score">5.0<span class="rating__out"> / 5.0</span></p>
+        <p class="rating__label mono" data-i18n="reviews.badge">20 VERIFIED DINER LOGS</p>
+      </div>
+    </header>
+
+    <div class="marquee" id="marqueeA" aria-label="Guest reviews, first ten">
+      <div class="marquee__track" id="trackA"></div>
+    </div>
+    <div class="marquee marquee--reverse" id="marqueeB" aria-label="Guest reviews, second ten">
+      <div class="marquee__track" id="trackB"></div>
+    </div>
+
+    <p class="reviews__hint mono" data-i18n="reviews.hint">HOVER OR TOUCH TO PAUSE THE LEDGER</p>
+  </section>
+
+  <!-- ═════════════════════════ 007 · PROVENANCE & FOOTER ═════════════════════════ -->
+  <section class="section province" id="provenance" data-section="provenance" data-index="007" data-tone="light">
+    <header class="sec-head">
+      <p class="sec-head__index mono"><span>007</span><span class="sec-head__slash">/</span><span>007</span></p>
+      <div class="sec-head__main">
+        <h2 class="sec-head__title" data-reveal="up" data-i18n="provenance.title">Where the boats go out.</h2>
+        <p class="sec-head__lede" data-reveal="up" data-i18n="provenance.lede">Everything on the menu is landed between Shark Bay and Albany — a coastline we can drive in a day and a half. We name the fishery on every dish, because the water is the recipe.</p>
+      </div>
+      <p class="sec-head__meta mono" data-i18n="provenance.meta">WESTERN AUSTRALIA · 32.0569° S</p>
+    </header>
+
+    <div class="province__grid">
+      <figure class="province__figure" data-reveal="fade">
+        <div class="province__frame" data-parallax="0.08">
+          <img src="./assets/location/location-fremantle-coast.jpg" alt="The Fremantle coastline and Indian Ocean near the harbour." loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="frame__cap mono"><span>COORD. 32.0569° S / 115.7439° E</span><span data-i18n="provenance.cap">FREMANTLE HARBOUR · INDIAN OCEAN</span></figcaption>
+      </figure>
+
+      <div class="province__copy">
+        <div class="province__block" data-reveal="up">
+          <h3 class="province__h mono" data-i18n="provenance.fisheriesTitle">FISHERIES WE BUY FROM</h3>
+          <ul class="fishery-list" id="fisheryList"></ul>
+        </div>
+
+        <div class="province__block" data-reveal="up">
+          <h3 class="province__h mono" data-i18n="provenance.roomTitle">THE ROOM TODAY</h3>
+          <p class="province__text" data-i18n="provenance.roomText">Limestone walls, jarrah floors, western glass along the whole south wall. Lunch runs 12:00–15:00, dinner 17:30–22:30 AWST, Tuesday to Sunday. Mondays the kitchen is dark. Walk-ins at the raw counter only.</p>
+        </div>
+
+        <address class="province__address" data-reveal="up">
+          <p class="mono province__address-label" data-i18n="provenance.findUs">FIND US</p>
+          <p class="province__address-line">14 Marine Terrace<br />Fremantle Harbour, WA 6160<br />Australia</p>
+          <a class="province__map link-underline mono" href="https://www.google.com/maps/search/?api=1&amp;query=14+Marine+Terrace+Fremantle+WA+6160" target="_blank" rel="noopener">
+            <span data-i18n="provenance.directions">OPEN IN MAPS</span><span aria-hidden="true">↗</span>
+          </a>
+        </address>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand brand--footer" href="#top">
+            <span class="brand__mark">VIEWFOOD</span>
+            <span class="brand__sub">PROTOTYPE</span>
+          </a>
+          <p class="site-footer__tagline" data-i18n="footer.tagline">Coastal seafood and raw bar. Fremantle Harbour, Western Australia.</p>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Footer">
+          <p class="site-footer__h mono" data-i18n="footer.explore">EXPLORE</p>
+          <a href="#menu" data-i18n="nav.menu">MENU</a>
+          <a href="#craft" data-i18n="nav.craft">CRAFT</a>
+          <a href="#spaces" data-i18n="nav.spaces">SPACES</a>
+          <a href="#book" data-i18n="nav.book">BOOK</a>
+          <a href="#reviews" data-i18n="nav.reviews">REVIEWS</a>
+        </nav>
+
+        <div class="site-footer__col">
+          <p class="site-footer__h mono" data-i18n="footer.visit">VISIT</p>
+          <p>14 Marine Terrace<br />Fremantle Harbour, WA 6160</p>
+          <p class="mono site-footer__coords">32.0569° S · 115.7439° E</p>
+        </div>
+
+        <div class="site-footer__col">
+          <p class="site-footer__h mono" data-i18n="footer.hours">SERVICE HOURS</p>
+          <p data-i18n="footer.hoursText">Tue–Sun · Lunch 12:00–15:00<br />Dinner 17:30–22:30 AWST<br />Closed Mondays</p>
+        </div>
+
+        <div class="site-footer__col">
+          <p class="site-footer__h mono" data-i18n="footer.reservations">RESERVATIONS</p>
+          <a href="https://wa.me/61894307184" target="_blank" rel="noopener" class="link-underline" data-i18n="footer.whatsapp">WhatsApp +61 8 9430 7184</a>
+          <a href="tel:+61894307184" class="link-underline mono">+61 8 9430 7184</a>
+          <a href="#book" class="btn btn--ghost btn--sm site-footer__cta" data-i18n="header.reserve">RESERVE</a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="mono">© <span id="footerYear">2026</span> VIEWFOOD. <span data-i18n="footer.rights">ALL RIGHTS RESERVED.</span></p>
+        <p class="mono" data-i18n="footer.legal">PRICES IN AUD · 10% GST APPLIED ON CONFIRMATION</p>
+        <p class="mono" data-i18n="footer.prototype">PROTOTYPE — NO BOOKINGS ARE PROCESSED.</p>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<!-- ═════════════════════════ DISH DRAWER ═════════════════════════ -->
+<div class="drawer" id="dishDrawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <header class="drawer__head">
+      <span class="drawer__code mono" id="drawerCode">VF-01</span>
+      <button type="button" class="drawer__close" data-drawer-close data-i18n-aria="drawer.close" aria-label="Close dish detail">
+        <span data-i18n="drawer.close">CLOSE</span>
+      </button>
+    </header>
+      <button type="button" class="drawer__close" data-drawer-close data-i18n-aria="drawer.close" aria-label="Close dish detail">
+        <span data-i18n="drawer.close">CLOSE</span>
+      </button>
+    </header>
+
+    <div class="drawer__scroll">
+      <p class="drawer__kicker mono" data-i18n="drawer.kicker">DISH RECORD</p>
+      <h3 class="drawer__title" id="drawerTitle">—</h3>
+      <p class="drawer__desc" id="drawerDesc">—</p>
+
+      <dl class="drawer__spec">
+        <div><dt class="mono" data-i18n="drawer.calories">CALORIES</dt><dd class="mono" id="drawerKcal">—</dd></div>
+        <div><dt class="mono" data-i18n="drawer.section">SECTION</dt><dd class="mono" id="drawerSection">—</dd></div>
+        <div><dt class="mono" data-i18n="drawer.price">PRICE</dt><dd class="mono" id="drawerPrice">—</dd></div>
+      </dl>
+
+      <section class="drawer__block">
+        <h4 class="drawer__h mono" data-i18n="drawer.allergens">ALLERGEN MATRIX</h4>
+        <ul class="allergen" id="drawerAllergens"></ul>
+      </section>
+
+      <section class="drawer__block">
+        <h4 class="drawer__h mono" data-i18n="drawer.origin">WA CATCH PROVENANCE</h4>
+        <p class="drawer__text" id="drawerOrigin">—</p>
+      </section>
+
+      <section class="drawer__block">
+        <h4 class="drawer__h mono" data-i18n="drawer.pairing">PAIRING NOTE</h4>
+        <p class="drawer__text" id="drawerPairing">—</p>
+      </section>
+    </div>
+
+    <footer class="drawer__foot">
+      <div class="stepper stepper--drawer">
+        <button type="button" class="stepper__btn" data-drawer-step="-1" aria-label="Fewer"><span aria-hidden="true">−</span></button>
+        <output class="stepper__value mono" id="drawerQty">1</output>
+        <button type="button" class="stepper__btn" data-drawer-step="1" aria-label="More"><span aria-hidden="true">+</span></button>
+      </div>
+      <button type="button" class="btn btn--solid drawer__add" id="drawerAdd" data-i18n="drawer.add">ADD TO PRE-ORDER</button>
+    </footer>
+  </aside>
+</div>
+
+<!-- ═════════════════════════ TOAST ═════════════════════════ -->
+<p class="toast mono" id="toast" role="status" aria-live="polite"></p>
+
+<!-- ═════════════════════════ PRINT DOCUMENTS ═════════════════════════ -->
+<div class="print-doc" id="printMenu" aria-hidden="true"></div>
+<div class="print-doc" id="printPass" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="./js/data.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/booking.js"></script>
+<script src="./js/animations.js"></script>
+</body>
+</html>

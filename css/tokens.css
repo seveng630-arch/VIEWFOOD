@@ -1,0 +1,286 @@
+/* ============================================================
+   VIEWFOOD · tokens.css
+   Colour, type scale, spacing rhythm, global cursor rules.
+   Zero border-radius. Zero shadows. Hairlines only.
+   ============================================================ */
+
+:root {
+  /* ── Light polarity ─────────────────────────────────── */
+  --bg-paper:          #F5F4EE;
+  --bg-paper-alt:      #ECEAE1;
+  --ink-charcoal:      #141A1C;
+  --ink-muted:         #5A6568;
+  --line-hairline:     #D4D1C7;
+
+  /* ── Dark polarity ──────────────────────────────────── */
+  --bg-petrol:         #0E3740;
+  --bg-petrol-elevated:#154854;
+  --ink-cream:         #F5F4EE;
+  --ink-petrol-muted:  #96ACB0;
+  --line-petrol:       #23535E;
+
+  /* ── Accent ─────────────────────────────────────────── */
+  --accent-kelp:       #9E7B4F;
+  /* Text-safe variants: the base bronze is 3.5:1 against both
+     surfaces, which fails for the small mono labels it is used on. */
+  --accent-kelp-ink:   #866943;  /* 4.63:1 on --bg-paper */
+  --accent-kelp-lift:  #C69A63;  /* 5.00:1 on --bg-petrol */
+  /* Resolved per surface further down — never hard-code ==accent-kelp==
+     for text, use --accent-text so dark sections pick up the lift. */
+  --accent-text:       #866943;
+  /* Disabled / closed states on dark surfaces */
+  --ink-petrol-dim:    #5E7C85;
+
+  /* ── Type families ──────────────────────────────────── */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body:    "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* ── Type scale ─────────────────────────────────────── */
+  --fs-wordmark:   24px;
+  --fs-sublabel:   9px;
+  --fs-h1:         clamp(48px, 5.4vw, 84px);
+  --fs-h2:         clamp(36px, 3.8vw, 56px);
+  --fs-h3:         clamp(22px, 2vw, 28px);
+  --fs-dish:       24px;
+  --fs-dish-desc:  14px;
+  --fs-body:       15px;
+  --fs-meta:       11px;
+
+  --lh-h1:   0.96;
+  --lh-h2:   1.02;
+  --lh-dish: 1.15;
+  --lh-desc: 1.5;
+  --lh-body: 1.6;
+
+  --ls-wordmark: 0.08em;
+  --ls-sublabel: 0.28em;
+  --ls-h1:       -0.02em;
+  --ls-h2:       -0.015em;
+  --ls-meta:     0.14em;
+
+  /* ── Spacing rhythm (8-based, editorial generosity) ─── */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  24px;
+  --s-6:  32px;
+  --s-7:  48px;
+  --s-8:  64px;
+  --s-9:  96px;
+  --s-10: 128px;
+
+  /* ── Layout ─────────────────────────────────────────── */
+  --page-max:     1560px;
+  --gutter:       40px;
+  --gutter-wide:  64px;
+  --header-h:     76px;
+  --rail-w:       64px;
+
+  /* ── Motion ─────────────────────────────────────────── */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io:   cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:  180ms;
+  --dur-mid:   340ms;
+  --dur-slow:  620ms;
+}
+
+/* ── Mobile scale ─────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --fs-wordmark:  20px;
+    --fs-sublabel:  8.5px;
+    --fs-h1:        38px;
+    --fs-h2:        30px;
+    --fs-h3:        21px;
+    --fs-dish:      20px;
+    --fs-dish-desc: 13px;
+    --fs-body:      14px;
+    --fs-meta:      10px;
+    --gutter:       20px;
+    --header-h:     62px;
+  }
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis drives scrolling */
+}
+
+body {
+  background: var(--bg-paper);
+  color: var(--ink-charcoal);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  /* Non-input surfaces never show an I-beam. */
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+img, svg, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; color: inherit; font: inherit; -webkit-appearance: none; appearance: none; }
+ul, ol { list-style: none; }
+table { border-collapse: collapse; }
+
+/* ── Typography primitives ────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  text-wrap: balance;
+}
+
+p, li, dd, dt, figcaption, address, span, blockquote, label {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* ── Inputs are the ONLY text-selectable surfaces ─────── */
+
+input,
+textarea,
+input[type="search"] {
+  font-family: var(--font-body);
+  color: inherit;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+input::-webkit-search-cancel-button,
+input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+
+/* ── Focus: calm, 1px, never red ──────────────────────── */
+
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 1px solid var(--ink-charcoal);
+  outline-offset: 2px;
+}
+
+.section--dark :focus-visible,
+.pass :focus-visible,
+.drawer :focus-visible {
+  outline-color: var(--ink-cream);
+}
+
+/* ── Utilities ────────────────────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-hairline);
+  cursor: pointer;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+.link-underline:hover { text-decoration-color: currentColor; }
+
+/* ── Reduced motion ───────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   ACCENT RESOLUTION
+   --accent-text defaults to the light-surface bronze. Any surface
+   dark enough to swallow it re-declares it, so a single variable
+   keeps every bronze label legible in both polarities.
+   ============================================================ */
+
+.section--dark,
+.pass,
+.cal,
+.order {
+  --accent-text: var(--accent-kelp-lift);
+}
+
+.drawer { --accent-text: var(--accent-kelp-ink); }
